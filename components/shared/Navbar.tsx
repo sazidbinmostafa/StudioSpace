@@ -73,18 +73,15 @@ function Navbar() {
 
                 {/* Desktop Actions */}
                 <div className="hidden items-center gap-3 lg:flex">
-                    <Button
-                        variant="ghost"
-                        size="icon"
+                    <button
+                        type="button"
                         onClick={toggleTheme}
                         aria-label="Toggle theme"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-transparent hover:bg-accent"
                     >
-                        {theme === "dark" ? (
-                            <Sun className="h-5 w-5" />
-                        ) : (
-                            <Moon className="h-5 w-5" />
-                        )}
-                    </Button>
+                        <Sun className="h-5 w-5 hidden dark:block" />
+                        <Moon className="h-5 w-5 block dark:hidden" />
+                    </button>
 
                     <Link
                         href="/login"
@@ -103,18 +100,15 @@ function Navbar() {
 
                 {/* Mobile Navigation */}
                 <div className="flex items-center gap-2 lg:hidden">
-                    <Button
-                        variant="ghost"
-                        size="icon"
+                    <button
+                        type="button"
                         onClick={toggleTheme}
                         aria-label="Toggle theme"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-transparent hover:bg-accent"
                     >
-                        {theme === "dark" ? (
-                            <Sun className="h-5 w-5" />
-                        ) : (
-                            <Moon className="h-5 w-5" />
-                        )}
-                    </Button>
+                        <Sun className="h-5 w-5 hidden dark:block" />
+                        <Moon className="h-5 w-5 block dark:hidden" />
+                    </button>
 
                     <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
                         <SheetTrigger
