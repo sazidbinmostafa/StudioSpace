@@ -43,14 +43,15 @@ function Navbar() {
             <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
 
                 {/* Logo */}
-                <Link href="/" className="flex shrink-0 items-center gap-2">
+                <Link href="/" className="flex shrink-0 items-center gap-2 group">
                     <Image
                         src={logo}
                         alt="StudioSpace Logo"
                         width={32}
                         height={32}
+                        className="transition-transform duration-500 ease-in-out group-hover:rotate-180"
                     />
-                    <span className="text-xl font-bold tracking-tight">
+                    <span className="text-xl font-bold text-foreground">
                         Studio<span className="text-purple-500">Space</span>
                     </span>
                 </Link>
@@ -79,8 +80,8 @@ function Navbar() {
                         aria-label="Toggle theme"
                         className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-transparent hover:bg-accent"
                     >
-                        <Sun className="h-5 w-5 hidden dark:block" />
-                        <Moon className="h-5 w-5 block dark:hidden" />
+                        <Sun className="h-5 w-5 hidden dark:block text-foreground" />
+                        <Moon className="h-5 w-5 block dark:hidden text-foreground" />
                     </button>
 
                     <Link
