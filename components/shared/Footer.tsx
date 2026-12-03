@@ -155,34 +155,6 @@ function Footer() {
           </div>
         </div>
 
-        {/* Newsletter */}
-        <div className="mt-16 flex flex-col justify-between gap-6 rounded-2xl border border-purple-500/20 bg-purple-500/5 p-6 sm:flex-row sm:items-center sm:p-8">
-          <div>
-            <h3 className="text-xl font-bold text-foreground">
-              Stay in the creative loop.
-            </h3>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Get updates about new studios, creative spaces, and opportunities.
-            </p>
-          </div>
-
-          <form className="flex w-full max-w-md gap-2">
-            <input
-              type="email"
-              placeholder="Enter your email"
-              required
-              className="h-11 min-w-0 flex-1 rounded-lg border border-border bg-background px-4 text-sm outline-none transition placeholder:text-muted-foreground focus:border-purple-500"
-            />
-            <button
-              type="submit"
-              className="flex h-11 items-center gap-2 rounded-lg bg-purple-600 px-4 text-sm font-semibold text-white transition hover:bg-purple-700"
-            >
-              Subscribe
-              <ArrowRight size={16} />
-            </button>
-          </form>
-        </div>
-
         {/* Bottom */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-7 text-center sm:flex-row sm:text-left">
           <p className="text-sm text-muted-foreground">
