@@ -2,12 +2,11 @@
 import React, { Suspense } from "react";
 import Link from "next/link";
 import {
-  ArrowRight,
   Mail,
   MapPin,
   Phone,
 } from "lucide-react";
-import { SiFacebook, SiInstagram, SiYoutube } from "@icons-pack/react-simple-icons";
+import { SiFacebook, SiInstagram, SiX, } from "@icons-pack/react-simple-icons";
 import CurrentYear from "./CurrentYear";
 import logo from "../../app/icon.png"
 import Image from "next/image";
@@ -57,12 +56,12 @@ function Footer() {
                 <SiInstagram size={17} />
               </Link>
               <Link
-                href="https://www.youtube.com/"
+                href="https://www.x.com/"
                 target="_blank"
-                aria-label="YouTube"
+                aria-label="X"
                 className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition hover:border-purple-500 hover:bg-purple-500 hover:text-white"
               >
-                <SiYoutube size={17} />
+                <SiX size={17} />
               </Link>
             </div>
           </div>
