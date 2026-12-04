@@ -274,7 +274,7 @@ function AddStudioForm() {
                     {/* Pricing */}
                     <div className="grid gap-6 sm:grid-cols-2">
                         <div className="space-y-2">
-                            <Label htmlFor="hourlyRate">Hourly Rate ($) *</Label>
+                            <Label htmlFor="hourlyRate">Hourly Rate (৳) *</Label>
                             <Input
                                 id="hourlyRate"
                                 name="hourlyRate"
@@ -287,7 +287,7 @@ function AddStudioForm() {
 
                         <div className="space-y-2">
                             <Label htmlFor="securityDeposit">
-                                Security Deposit ($) *
+                                Security Deposit (৳) *
                             </Label>
                             <Input
                                 id="securityDeposit"

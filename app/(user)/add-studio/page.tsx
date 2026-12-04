@@ -5,7 +5,6 @@ import {
   ArrowLeft,
   ArrowRight,
   Building2,
-  Camera,
   CheckCircle2,
   CircleDollarSign,
   Clock,

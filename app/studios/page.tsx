@@ -1,9 +1,64 @@
-import React from 'react'
+import Link from "next/link";
+import { Search, Plus } from "lucide-react";
+import { Suspense } from "react";
+import StudiosSection from "@/components/studios/StudiosSection";
+import { Studio } from "@/types/Studio";
 
-function page() {
-  return (
-    <div>page</div>
-  )
+
+
+async function getStudios(): Promise<Studio[]> {
+  try {
+    const response = await fetch(`${process.env.API_URL}/studios`, {
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch studios");
+    }
+
+    return response.json();
+  } catch (error) {
+    console.error("Error fetching studios:", error);
+    return [];
+  }
 }
 
-export default page
+async function ExploreStudios() {
+
+
+
+  return (
+    <div className="min-h-screen bg-background">
+
+      {/* Studios */}
+      <section className="mx-auto max-w-7xl px-5 py-14 md:px-8">
+        <div className="mb-8">
+          <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
+            Explore <span className="text-purple-500">Studios</span>
+          </h1>
+
+          <p className="mt-2 text-sm text-muted-foreground">
+            Discover creative spaces for your next project.
+          </p>
+        </div>
+
+        <Suspense
+          fallback={
+            <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+              {[1, 2, 3, 4, 5, 6].map((item) => (
+                <div
+                  key={item}
+                  className="h-105 animate-pulse rounded-2xl bg-muted"
+                />
+              ))}
+            </div>
+          }
+        >
+          <StudiosSection getStudios={getStudios} />
+        </Suspense>
+      </section>
+    </div>
+  );
+}
+
+export default ExploreStudios;
