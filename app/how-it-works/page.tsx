@@ -139,7 +139,7 @@ function HowItWorks() {
             </Link>
 
             <Link
-              href="/dashboard/add-studio"
+              href="/add-studio"
               className="inline-flex h-12 items-center justify-center rounded-lg border border-border px-6 font-semibold text-foreground transition hover:border-purple-500 hover:text-purple-500"
             >
               List Your Studio

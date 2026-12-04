@@ -6,6 +6,7 @@ import Navbar from "@/components/shared/Navbar";
 import ThemeProvider from "@/providers/ThemeProvider";
 import Footer from "@/components/shared/Footer";
 import { Toaster } from "sonner";
+import { Suspense } from "react";
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -34,7 +35,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <ThemeProvider>
           <Toaster position="top-center" richColors />
-          <Navbar />
+          <Suspense fallback={null}>
+            <Navbar />
+          </Suspense>
           <main>
             {children}
           </main>
