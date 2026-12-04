@@ -14,6 +14,7 @@ import {
   ArrowRight,
   Pencil,
   Loader2,
+  Upload,
 } from "lucide-react";
 
 import { useSession, authClient } from "@/lib/auth-client";
@@ -30,17 +31,21 @@ function Profile() {
   const [loading, setLoading] = useState(false);
   const [name, setName] = useState("");
   const [image, setImage] = useState("");
+  const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const [previewImage, setPreviewImage] = useState("");
 
   const handleEdit = () => {
     setName(user?.name || "");
-    setImage(user?.image || "");
+    setPreviewImage(user?.image || "");
+    setSelectedImage(null);
     setIsEditing(true);
   };
 
   const handleCancel = () => {
     setIsEditing(false);
     setName(user?.name || "");
-    setImage(user?.image || "");
+    setPreviewImage(user?.image || "");
+    setSelectedImage(null);
   };
 
   const handleUpdateProfile = async (
@@ -56,9 +61,32 @@ function Profile() {
     try {
       setLoading(true);
 
+      let imageUrl = user?.image || null;
+
+      // Upload selected image to ImgBB
+      if (selectedImage) {
+        const formData = new FormData();
+        formData.append("image", selectedImage);
+
+        const uploadResponse = await fetch("/api/upload", {
+          method: "POST",
+          body: formData,
+        });
+
+        const uploadResult = await uploadResponse.json();
+
+        if (!uploadResponse.ok) {
+          toast.error(uploadResult.message || "Image upload failed.");
+          return;
+        }
+
+        imageUrl = uploadResult.imageUrl;
+      }
+
+      // Update Better Auth user information
       const { error } = await authClient.updateUser({
         name: name.trim(),
-        image: image.trim() || null,
+        ...(selectedImage ? { image: imageUrl! } : {}),
       });
 
       if (error) {
@@ -67,6 +95,9 @@ function Profile() {
       }
 
       toast.success("Profile updated successfully!");
+
+      setSelectedImage(null);
+      setPreviewImage(imageUrl || "");
       setIsEditing(false);
     } catch {
       toast.error("Something went wrong. Please try again.");
@@ -148,16 +179,16 @@ function Profile() {
           <div className="px-6 pb-8 sm:px-9">
             <div className="-mt-14 flex flex-col gap-5 sm:-mt-16 sm:flex-row sm:items-end">
               <div className="relative flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-4 border-card bg-purple-500/15 text-3xl font-bold text-purple-500 sm:h-32 sm:w-32">
-                {(isEditing ? image : user.image) ? (
+                {previewImage || user.image ? (
                   <Image
-                    src={(isEditing ? image : user.image)!}
+                    src={previewImage || user.image!}
                     alt={user.name || "Profile"}
                     fill
                     sizes="128px"
                     className="object-cover"
                   />
                 ) : (
-                  (isEditing ? name : user.name)?.charAt(0).toUpperCase() || "U"
+                  user.name?.charAt(0).toUpperCase() || "U"
                 )}
               </div>
 
@@ -214,15 +245,59 @@ function Profile() {
                       />
                     </div>
 
-                    <div className="space-y-2 sm:col-span-2">
-                      <Label htmlFor="image">Profile Photo URL</Label>
-                      <Input
-                        id="image"
-                        type="url"
-                        value={image}
-                        onChange={(event) => setImage(event.target.value)}
-                        placeholder="Enter your profile photo URL"
-                      />
+                    <div className="space-y-2">
+                      <Label htmlFor="image">Profile Photo</Label>
+
+                      <label
+                        htmlFor="image"
+                        className="flex cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-border bg-background px-6 py-8 text-center transition hover:border-purple-500 hover:bg-purple-500/5"
+                      >
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-purple-500/10 text-purple-500">
+                          <Upload size={22} />
+                        </div>
+
+                        <div>
+                          <p className="text-sm font-semibold">
+                            Click to upload your profile photo
+                          </p>
+                          <p className="mt-1 text-xs text-muted-foreground">
+                            PNG, JPG or WEBP (Max. 5MB)
+                          </p>
+                        </div>
+
+                        <Input
+                          id="image"
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(event) => {
+                            const file = event.target.files?.[0];
+
+                            if (!file) return;
+
+                            if (!file.type.startsWith("image/")) {
+                              toast.error("Please select a valid image.");
+                              event.target.value = "";
+                              return;
+                            }
+
+                            if (file.size > 5 * 1024 * 1024) {
+                              toast.error("Image must be smaller than 5 MB.");
+                              event.target.value = "";
+                              return;
+                            }
+
+                            setSelectedImage(file);
+                            setPreviewImage(URL.createObjectURL(file));
+                          }}
+                        />
+                      </label>
+
+                      {selectedImage && (
+                        <p className="text-xs text-purple-500">
+                          Selected: {selectedImage.name}
+                        </p>
+                      )}
                     </div>
                   </div>
 
