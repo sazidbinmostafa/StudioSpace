@@ -1,5 +1,3 @@
-import Link from "next/link";
-import { Search, Plus } from "lucide-react";
 import { Suspense } from "react";
 import StudiosSection from "@/components/studios/StudiosSection";
 import { Studio } from "@/types/Studio";
@@ -8,7 +6,7 @@ import { Studio } from "@/types/Studio";
 
 async function getStudios(): Promise<Studio[]> {
   try {
-    const response = await fetch(`${process.env.API_URL}/studios`, {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/studios`, {
       cache: "no-store",
     });
 
@@ -33,7 +31,7 @@ async function ExploreStudios() {
       {/* Studios */}
       <section className="mx-auto max-w-7xl px-5 py-14 md:px-8">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
+          <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
             Explore <span className="text-purple-500">Studios</span>
           </h1>
 

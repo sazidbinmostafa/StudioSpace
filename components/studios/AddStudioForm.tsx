@@ -115,7 +115,7 @@ function AddStudioForm() {
             maxCapacity: Number(formData.get("maxCapacity")),
             location: formData.get("location"),
             address: formData.get("address"),
-            imageURL: selectedImage,
+            imageUrl: selectedImage,
             amenities: selectedAmenities,
             overview: formData.get("overview"),
             ownerName: session?.user?.name,
@@ -139,23 +139,31 @@ function AddStudioForm() {
                 throw new Error(data.message || "Image upload failed");
             }
 
-            studioData.imageURL = data.imageUrl;
+            studioData.imageUrl = data.imageUrl;
         }
 
 
         try {
             setLoading(true);
 
-            console.log(studioData);
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/studios`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(studioData),
+            });
 
-            toast.success("Studio information submitted!");
+            if (res.ok) {
+                toast.success("Studio information submitted!");
 
-            form.reset();
-            setSelectedImage(null);
-            setPreviewImage("");
-            setSelectedAmenities([]);
+                form.reset();
+                setSelectedImage(null);
+                setPreviewImage("");
+                setSelectedAmenities([]);
 
-            router.push("/dashboard");
+                router.push("/dashboard");
+            }
         } catch (error) {
             console.error(error);
             toast.error("Something went wrong. Please try again.");
@@ -280,7 +288,7 @@ function AddStudioForm() {
                                 name="hourlyRate"
                                 type="number"
                                 min="1"
-                                placeholder="e.g. 50"
+                                placeholder="e.g. 5000"
                                 required
                             />
                         </div>
@@ -294,7 +302,7 @@ function AddStudioForm() {
                                 name="securityDeposit"
                                 type="number"
                                 min="0"
-                                placeholder="e.g. 100"
+                                placeholder="e.g. 10000"
                                 required
                             />
                         </div>
