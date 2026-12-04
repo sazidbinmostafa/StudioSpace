@@ -11,6 +11,7 @@ import {
     Moon,
     Sun,
     ChevronDown,
+    User,
     LayoutDashboard,
     Plus,
     Building2,
@@ -90,23 +91,28 @@ function Navbar() {
 
     const userLinks = [
         {
+            name: "Profile",
+            href: "/profile",
+            icon: User,
+        },
+        {
             name: "Dashboard",
             href: "/dashboard",
             icon: LayoutDashboard,
         },
         {
             name: "Add New Studio",
-            href: "/dashboard/add-studio",
+            href: "/add-studio",
             icon: Plus,
         },
         {
             name: "My Studio Listings",
-            href: "/dashboard/my-listings",
+            href: "/my-listings",
             icon: Building2,
         },
         {
             name: "My Bookings",
-            href: "/dashboard/my-bookings",
+            href: "/my-bookings",
             icon: CalendarDays,
         },
     ];

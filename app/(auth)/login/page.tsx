@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { SiGoogle } from "@icons-pack/react-simple-icons";
 
-import { authClient } from "@/lib/auth-client";
+import { signIn } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -30,7 +30,7 @@ function Login() {
     try {
       setLoading(true);
 
-      const { error } = await authClient.signIn.email({
+      const { error } = await signIn.email({
         email: formData.email,
         password: formData.password,
         callbackURL: "/",
@@ -60,7 +60,14 @@ function Login() {
   };
 
   const handleGoogleLogin = async () => {
-    console.log("Google login clicked");
+    try {
+        await signIn.social({
+            provider: "google",
+            callbackURL: "/",
+        });
+    } catch {
+        toast.error("Google login failed. Please try again.");
+    }
   };
 
   return (

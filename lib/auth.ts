@@ -6,8 +6,21 @@ const client = new MongoClient(process.env.MongoDB_URI as string);
 const db = client.db();
 
 export const auth = betterAuth({
+    socialProviders: {
+        google: {
+            clientId: process.env.BETTER_AUTH_GOOGLE_CLIENT_ID as string,
+            clientSecret: process.env.BETTER_AUTH_GOOGLE_CLIENT_SECRET as string,
+        },
+    },
     emailAndPassword: {
         enabled: true,
+    },
+    account: {
+        accountLinking: {
+            enabled: true,
+            trustedProviders: ["google"],
+            requireLocalEmailVerified: false,
+        },
     },
     database: mongodbAdapter(db, {
         client,
