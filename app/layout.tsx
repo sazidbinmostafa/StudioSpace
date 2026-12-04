@@ -34,15 +34,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <ThemeProvider>
           <Toaster position="top-center" richColors />
-          <header>
-            <Navbar />
-          </header>
+          <Navbar />
           <main>
             {children}
           </main>
-          <footer>
-            <Footer/>
-          </footer>
+          <Footer />
         </ThemeProvider>
       </body>
     </html>
