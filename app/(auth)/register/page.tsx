@@ -115,7 +115,7 @@ function Register() {
               id="email"
               name="email"
               type="email"
-              placeholder="you@example.com"
+              placeholder="Your Email Address"
               value={formData.email}
               onChange={(event) =>
                 setFormData({ ...formData, email: event.target.value })
@@ -152,6 +152,10 @@ function Register() {
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
+
+            <p className="text-xs text-muted-foreground mx-1 my-2">
+              Password must contain uppercase, lowercase, and a number  <br /> (at least 8 characters).
+            </p>
           </div>
 
           <div className="space-y-2">
@@ -171,7 +175,7 @@ function Register() {
                   })
                 }
                 className="h-11 bg-background pr-11"
-                minLength={6}
+                minLength={8}
                 required
               />
 
@@ -197,7 +201,7 @@ function Register() {
           <Button
             type="submit"
             disabled={loading}
-            className="h-11 w-full bg-purple-600 font-semibold text-white hover:bg-purple-700"
+            className="h-11 w-full bg-purple-600 font-semibold text-white hover:bg-purple-700 hover:cursor-pointer"
           >
             {loading ? (
               <>
@@ -231,7 +235,7 @@ function Register() {
         <Button
           type="button"
           variant="outline"
-          className="h-11 w-full gap-3"
+          className="h-11 w-full gap-3 hover:cursor-pointer"
           onClick={handleGoogleRegister}>
           <SiGoogle size={20} />
           Continue with Google
