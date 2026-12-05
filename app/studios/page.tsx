@@ -1,8 +1,12 @@
 import { Suspense } from "react";
 import StudiosSection from "@/components/studios/StudiosSection";
 import { Studio } from "@/types/Studio";
+import { Metadata } from "next";
 
-
+export const metadata: Metadata = {
+    title: "Explore Studios | StudioSpace",
+    description: "Explore Our All Studios",
+};
 
 async function getStudios(): Promise<Studio[]> {
   try {

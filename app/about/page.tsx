@@ -15,6 +15,12 @@ import {
   Target,
   Rocket,
 } from "lucide-react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "About Us | StudioSpace",
+    description: "Learn more about StudioSpace and our mission.",
+};
 
 const values = [
   {

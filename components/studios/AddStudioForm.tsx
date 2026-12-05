@@ -426,7 +426,7 @@ function AddStudioForm() {
                         <Button
                             type="submit"
                             disabled={loading || isPending || !session?.user}
-                            className="w-full bg-purple-600 text-white hover:bg-purple-700 sm:w-auto"
+                            className="w-full bg-purple-600 text-white hover:bg-purple-700 sm:w-auto cursor-pointer"
                         >
                             <Plus size={17} className="mr-2" />
                             {loading ? "Submitting..." : "Add Studio"}

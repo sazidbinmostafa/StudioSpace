@@ -16,6 +16,12 @@ import {
   MapPin,
   Sparkles,
 } from "lucide-react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "How It Works | StudioSpace",
+    description: "Learn more about StudioSpace and our mission.",
+};
 
 const bookingSteps = [
   {
