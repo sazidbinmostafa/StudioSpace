@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useSession } from "@/lib/auth-client";
+import { authClient, useSession } from "@/lib/auth-client";
 import {
   CalendarDays,
   MapPin,
@@ -14,6 +14,7 @@ import {
   ClipboardList,
 } from "lucide-react";
 import { toast } from "sonner";
+import { getClientToken } from "@/lib/clientToken";
 
 interface Booking {
   _id: string;
@@ -41,12 +42,19 @@ function MyBookingsPage() {
 
   const email = session?.user?.email;
 
+
   useEffect(() => {
     if (!email) return;
 
     async function getBookings() {
+
+      const token = await getClientToken();
       try {
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/bookings/my-bookings?email=${encodeURIComponent(email!)}`);
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/bookings/my-bookings?email=${encodeURIComponent(email!)}`,{
+          headers: {
+            authorization: `Bearer ${token}`,
+          }
+        });
 
         const data = await response.json();
 
@@ -248,7 +256,7 @@ function MyBookingsPage() {
 
                     <span
                       className={`rounded-full px-3 py-1 text-xs font-semibold ${booking.status === "Cancelled"
-                          ? "bg-red-500/10 text-red-500": "bg-yellow-500/10 text-yellow-500"
+                        ? "bg-red-500/10 text-red-500" : "bg-yellow-500/10 text-yellow-500"
                         }`}
                     >
                       {booking.status}

@@ -19,6 +19,7 @@ import {
     CardTitle,
 } from "@/components/ui/card";
 import Image from "next/image";
+import { getClientToken } from "@/lib/clientToken";
 
 const categories = [
     "Photo Studio",
@@ -99,9 +100,7 @@ function AddStudioForm() {
         );
     };
 
-    async function handleSubmit(
-        event: React.FormEvent<HTMLFormElement>
-    ) {
+    async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
         const form = event.currentTarget;
@@ -144,6 +143,7 @@ function AddStudioForm() {
             studioData.imageUrl = data.imageUrl;
         }
 
+        const token = await getClientToken();
 
         try {
             setLoading(true);
@@ -151,6 +151,7 @@ function AddStudioForm() {
             const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/studios`, {
                 method: "POST",
                 headers: {
+                    authorization: `Bearer ${token}`,
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify(studioData),

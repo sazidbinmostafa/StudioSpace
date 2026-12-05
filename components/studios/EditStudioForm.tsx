@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/card";
 
 import Image from "next/image";
+import { getClientToken } from "@/lib/clientToken";
 
 const categories = [
     "Photo Studio",
@@ -218,12 +219,11 @@ function EditStudioForm() {
                 amenities: selectedAmenities,
                 overview: formData.get("overview"),
             };
-
-            const response = await fetch(
-                `${process.env.NEXT_PUBLIC_API_BASE_URL}/studios/${id}`,
-                {
+            const token = await getClientToken();
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/studios/${id}`, {
                     method: "PATCH",
                     headers: {
+                        authorization: `Bearer ${token}`,
                         "Content-Type": "application/json",
                     },
                     body: JSON.stringify({

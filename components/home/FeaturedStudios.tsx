@@ -16,14 +16,18 @@ function FeaturedStudios() {
         const fetchStudios = async () => {
             try {
                 const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/studios`, {
-            next: {
-                revalidate: 86400, }
-            });
+                    next: {
+                        revalidate: 86400,
+                    }
+                });
 
                 if (!response.ok) {
-                    throw new Error("Failed to fetch studios");
-                }
+                    const errorText = await response.text();
 
+                    throw new Error(
+                        `Failed to fetch studios: ${response.status} - ${errorText}`
+                    );
+                }
                 const data: Studio[] = await response.json();
                 setStudios(data.slice(0, 6));
             } catch (error) {

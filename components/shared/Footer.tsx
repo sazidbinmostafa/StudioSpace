@@ -91,7 +91,7 @@ function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/dashboard/add-studio" className="transition hover:text-purple-500">
+                <Link href="/add-studio" className="transition hover:text-purple-500">
                   List Your Studio
                 </Link>
               </li>
@@ -132,10 +132,10 @@ function Footer() {
               <div className="flex items-center gap-3">
                 <Mail size={17} className="shrink-0 text-purple-500" />
                 <a
-                  href="mailto:hello@studiospace.com"
+                  href="mailto:hello@studio-space-bd.vercel.app"
                   className="transition hover:text-purple-500"
                 >
-                  hello@studiospace.com
+                  hello@studio-space-bd.vercel.app
                 </a>
               </div>
 

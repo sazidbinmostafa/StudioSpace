@@ -4,46 +4,19 @@
 import React from "react";
 import Link from "next/link";
 import {
-  Building2,
   CalendarDays,
-  Clock,
   Plus,
-  ArrowUpRight,
   ArrowRight,
   Camera,
-  Search,
-  CalendarCheck,
-  Settings,
 } from "lucide-react";
 
 import { useSession } from "@/lib/auth-client";
+import MyListings from "../my-listings/page";
 
 function Dashboard() {
   const { data: session, isPending } = useSession();
 
   const user = session?.user;
-
-  const stats = [
-    {
-      title: "My Studios",
-      value: "0",
-      description: "Your listed creative spaces",
-      icon: Building2,
-    },
-    {
-      title: "Total Bookings",
-      value: "0",
-      description: "Bookings received or made",
-      icon: CalendarDays,
-    },
-    {
-      title: "Pending Requests",
-      value: "0",
-      description: "Bookings awaiting confirmation",
-      icon: Clock,
-    },
-  ];
-
 
   if (isPending) {
     return (
@@ -81,7 +54,7 @@ function Dashboard() {
             </p>
 
             <Link
-              href="/dashboard/add-studio"
+              href="/add-studio"
               className="mt-7 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-purple-700 transition hover:bg-purple-50"
             >
               <Plus size={18} />
@@ -103,35 +76,6 @@ function Dashboard() {
           </p>
         </div>
 
-        {/* Statistics */}
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {stats.map((stat) => {
-            const Icon = stat.icon;
-
-            return (
-              <div
-                key={stat.title}
-                className="rounded-2xl border border-border bg-card p-6 transition hover:border-purple-500/40"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-500/10 text-purple-500">
-                    <Icon size={23} />
-                  </div>
-
-                  <span className="text-3xl font-bold tabular-nums">
-                    {stat.value}
-                  </span>
-                </div>
-
-                <h3 className="mt-5 font-semibold">{stat.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {stat.description}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-
         {/* Recent Bookings */}
         <div className="mt-12 rounded-2xl border border-border bg-card p-6 sm:p-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -143,7 +87,7 @@ function Dashboard() {
             </div>
 
             <Link
-              href="/dashboard/my-bookings"
+              href="/my-bookings"
               className="inline-flex items-center gap-2 text-sm font-semibold text-purple-500 transition hover:text-purple-400"
             >
               View All Bookings
@@ -173,6 +117,10 @@ function Dashboard() {
               Explore Studios
             </Link>
           </div>
+        </div>
+        {/* My Listings */}
+        <div className="mt-12 rounded-2xl border border-border bg-card p-6 sm:p-8">
+        <MyListings/>
         </div>
       </section>
     </main>

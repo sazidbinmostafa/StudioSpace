@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useSession } from "@/lib/auth-client";
 import { toast } from "sonner";
 import { Studio } from "@/types/Studio";
+import { getClientToken } from "@/lib/clientToken";
 
 interface BookNowButtonProps {
     studio: Studio;
@@ -49,10 +50,11 @@ function BookNowButton({ studio }: BookNowButtonProps) {
                 },
                 bookingDate: bookingDate, 
             }
-
+            const token = await getClientToken();
             const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/bookings`, {
                 method: "POST",
                 headers: {
+                    authorization: `Bearer ${token}`,
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({ newBookingStudio }),

@@ -2,8 +2,8 @@ import { Studio } from "@/types/Studio";
 import StudioCard from "./StudioCard";
 
 export default async function StudiosSection({getStudios}: {getStudios: () => Promise<Studio[]>}) {
-  
   const studios = await getStudios();
+
   return (
     <>
       {studios.length > 0 ? (

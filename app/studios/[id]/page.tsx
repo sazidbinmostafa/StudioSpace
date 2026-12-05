@@ -13,6 +13,9 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import BookNowButton from "@/components/studios/BookingButton";
+import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
+import { getServerToken } from "@/lib/serverToken";
 
 interface Studio {
   _id: string;
@@ -33,11 +36,16 @@ interface Studio {
 }
 
 async function getStudio(id: string): Promise<Studio> {
-  const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_BASE_URL}/studios/${id}`,
+
+  const token = await getServerToken();
+
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/studios/${id}`,
     {
+      headers: {
+        authorization: `Bearer ${token}`,
+      },
       cache: "no-store",
-    }
+    },
   );
 
   if (response.status === 404) {

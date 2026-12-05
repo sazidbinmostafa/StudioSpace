@@ -7,6 +7,7 @@ import { Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { authClient } from "@/lib/auth-client";
+import { getClientToken } from "@/lib/clientToken";
 
 interface DeleteStudioButtonProps {
     studioId: string;
@@ -28,7 +29,7 @@ function DeleteStudioButton({
             toast.error("Please log in to delete your studio.");
             return;
         }
-
+        const token = await getClientToken();
         try {
             setDeleting(true);
 
@@ -37,6 +38,7 @@ function DeleteStudioButton({
                 {
                     method: "DELETE",
                     headers: {
+                        authorization: `Bearer ${token}`,
                         "Content-Type": "application/json",
                     },
                     body: JSON.stringify({

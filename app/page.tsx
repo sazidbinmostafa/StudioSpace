@@ -20,6 +20,7 @@ import "swiper/css/effect-fade";
 import dynamic from "next/dynamic";
 import FeaturedStudios from "@/components/home/FeaturedStudios";
 import Link from "next/link";
+import StudioCategories from "@/components/home/StudioCategories";
 
 
 const HeroSlider = dynamic(
@@ -76,6 +77,10 @@ function Home() {
 
       <section>
         <FeaturedStudios />
+      </section>
+
+      <section>
+        <StudioCategories/>
       </section>
 
 
