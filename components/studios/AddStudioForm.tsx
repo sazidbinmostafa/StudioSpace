@@ -118,9 +118,11 @@ function AddStudioForm() {
             imageUrl: selectedImage,
             amenities: selectedAmenities,
             overview: formData.get("overview"),
-            ownerName: session?.user?.name,
-            ownerEmail: session?.user?.email,
-            ownerId: session?.user?.id,
+            owner: {
+                name: session?.user?.name,
+                email: session?.user?.email,
+                ownerId: session?.user?.id,
+            },
         };
 
         // Studio Image Upload to ImageBB \\
