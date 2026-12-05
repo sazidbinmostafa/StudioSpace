@@ -101,6 +101,49 @@ function MyBookingsPage() {
     );
   }
 
+
+  const handleCancelBooking = async (bookingId: string) => {
+    if (!session?.user?.email) return;
+
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/bookings/${bookingId}/cancel`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: session.user.email,
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to cancel booking.");
+      }
+
+      toast.success("Booking cancelled successfully!");
+
+      setBookings((previousBookings) =>
+        previousBookings.map((booking) =>
+          booking._id === bookingId
+            ? { ...booking, status: "Cancelled" }
+            : booking
+        )
+      );
+
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong."
+      );
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <div className="mx-auto max-w-7xl px-5 py-12 md:px-8">
@@ -204,13 +247,8 @@ function MyBookingsPage() {
                     </h2>
 
                     <span
-                      className={`rounded-full px-3 py-1 text-xs font-semibold ${booking.status === "Confirmed"
-                          ? "bg-green-500/10 text-green-500"
-                          : booking.status === "Cancelled"
-                            ? "bg-red-500/10 text-red-500"
-                            : booking.status === "Completed"
-                              ? "bg-blue-500/10 text-blue-500"
-                              : "bg-yellow-500/10 text-yellow-500"
+                      className={`rounded-full px-3 py-1 text-xs font-semibold ${booking.status === "Cancelled"
+                          ? "bg-red-500/10 text-red-500": "bg-yellow-500/10 text-yellow-500"
                         }`}
                     >
                       {booking.status}
@@ -257,7 +295,7 @@ function MyBookingsPage() {
                     </div>
                   </div>
 
-                  <div className="mt-6">
+                  <div className="mt-6 space-y-3">
                     <Link
                       href={`/studios/${booking.studioId}`}
                       className="flex w-full items-center justify-center gap-2 rounded-lg border border-purple-500/40 px-5 py-3 text-sm font-semibold text-purple-500 transition-colors hover:bg-purple-500/10"
@@ -265,6 +303,15 @@ function MyBookingsPage() {
                       View Studio
                       <ArrowRight size={16} />
                     </Link>
+                    {booking.status === "Pending" && (
+                      <button
+                        onClick={() => handleCancelBooking(booking._id)}
+                        className="rounded-lg border border-red-500/30 px-4 py-3 text-sm font-medium text-red-500 transition hover:bg-red-500 hover:text-white w-full cursor-pointer"
+                      >
+                        Cancel Booking
+                      </button>
+                    )}
+
                   </div>
                 </div>
               </div>
