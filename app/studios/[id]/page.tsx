@@ -12,6 +12,7 @@ import {
   UserRound,
 } from "lucide-react";
 import Image from "next/image";
+import BookNowButton from "@/components/studios/BookingButton";
 
 interface Studio {
   _id: string;
@@ -50,11 +51,7 @@ async function getStudio(id: string): Promise<Studio> {
   return response.json();
 }
 
-async function StudioDetails({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+async function StudioDetails({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const studio = await getStudio(id);
 
@@ -118,7 +115,7 @@ async function StudioDetails({
                   Hourly Rate
                 </p>
                 <h3 className="mt-1 text-xl font-bold">
-                  ${studio.hourlyRate}
+                  ৳{studio.hourlyRate}
                 </h3>
               </div>
 
@@ -128,7 +125,7 @@ async function StudioDetails({
                   Security Deposit
                 </p>
                 <h3 className="mt-1 text-xl font-bold">
-                  ${studio.securityDeposit}
+                  ৳{studio.securityDeposit}
                 </h3>
               </div>
 
@@ -191,7 +188,7 @@ async function StudioDetails({
               </p>
 
               <h2 className="mt-2 text-3xl font-bold text-purple-500">
-                ${studio.hourlyRate}
+                ৳{studio.hourlyRate}
                 <span className="text-sm font-normal text-muted-foreground">
                   / hour
                 </span>
@@ -205,7 +202,7 @@ async function StudioDetails({
                     Security Deposit
                   </span>
                   <span className="font-medium">
-                    ${studio.securityDeposit}
+                    ৳{studio.securityDeposit}
                   </span>
                 </div>
 
@@ -228,9 +225,7 @@ async function StudioDetails({
                 </div>
               </div>
 
-              <button className="mt-7 flex w-full items-center justify-center rounded-lg bg-purple-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-purple-700">
-                Book Now
-              </button>
+              <BookNowButton studio={studio} />
 
               <p className="mt-4 text-center text-xs text-muted-foreground">
                 Start Your Creative Journey By Booking Now
