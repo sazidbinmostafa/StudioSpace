@@ -164,7 +164,7 @@ function AddStudioForm() {
                 setPreviewImage("");
                 setSelectedAmenities([]);
 
-                router.push("/dashboard");
+                router.push("/my-listings");
             }
         } catch (error) {
             console.error(error);

@@ -4,9 +4,10 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Plus, MapPin, ArrowRight, Building2 } from "lucide-react";
+import { Plus, MapPin, Building2, Pencil } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
 import { Studio } from "@/types/Studio";
+import DeleteStudioButton from "@/components/studios/DeleteStudioButton";
 
 function MyListings() {
   const { data: session, isPending } = useSession();
@@ -179,17 +180,23 @@ function MyListings() {
                 </div>
 
                 <div className="mt-5 flex items-center justify-between border-t border-gray-800 pt-4">
-                    <Link
-                      href={`/studios/${studio._id}`}
-                      className="inline-flex items-center gap-2 rounded-lg bg-purple-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-purple-700"
-                    >
-                      View Studio
-                      <ArrowRight size={16} />
-                    </Link>
+                  <Link
+                    href={`/studios/${studio._id}`}
+                    className="inline-flex items-center gap-2 rounded-lg bg-purple-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-purple-700 w-fit"
+                  >View Studio</Link>
 
-                    <Link className="inline-flex items-center gap-2 rounded-lg border border-purple-700 px-4 py-2 text-sm font-semibold text-foreground transition hover:bg-purple-700" href={`/my-listings/${studio._id}/edit`}>
-                      Edit Studio
-                    </Link>
+                  <Link className="inline-flex items-center gap-2 rounded-lg border border-yellow-600 px-4 py-2 text-sm font-semibold text-yellow-600 transition hover:bg-yellow-600/20" href={`/my-listings/${studio._id}/edit`}>
+                    <Pencil size={14}/>
+                    Edit
+                  </Link>
+                  <DeleteStudioButton
+                    studioId={studio._id}
+                    onDeleted={(id) => {
+                      setStudios((previous) =>
+                        previous.filter((studio) => studio._id !== id)
+                      );
+                    }}
+                  />
                 </div>
               </div>
             </div>
