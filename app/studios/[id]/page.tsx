@@ -1,7 +1,5 @@
-
 import { Suspense } from "react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   MapPin,
@@ -13,8 +11,6 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import BookNowButton from "@/components/studios/BookingButton";
-import { auth } from "@/lib/auth";
-import { headers } from "next/headers";
 import { getServerToken } from "@/lib/serverToken";
 
 interface Studio {
@@ -39,24 +35,21 @@ async function getStudio(id: string): Promise<Studio> {
 
   const token = await getServerToken();
 
-  const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/studios/${id}`,
-    {
-      headers: {
-        authorization: `Bearer ${token}`,
-      },
-      cache: "no-store",
-    },
-  );
-
-  if (response.status === 404) {
-    notFound();
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/studios/${id}`, {
+        headers: {
+          authorization: `Bearer ${token}`,
+        },
+        cache: "no-store",
+      }
+    )
+    console.log(res)
+    return res.json();
   }
-
-  if (!response.ok) {
-    throw new Error("Failed to fetch studio");
+  catch (error) {
+    console.error("Error fetching studios:", error);
+    throw error;
   }
-
-  return response.json();
 }
 
 async function StudioDetails({ params }: { params: Promise<{ id: string }> }) {

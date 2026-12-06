@@ -1,6 +1,6 @@
 
 import Link from "next/link";
-import { MapPin, Users, Clock, ArrowUpRight } from "lucide-react";
+import { MapPin, Users, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 
 interface Studio {

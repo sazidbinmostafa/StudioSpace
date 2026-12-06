@@ -111,7 +111,7 @@ function Register() {
               onChange={(event) =>
                 setFormData({ ...formData, name: event.target.value })
               }
-              className="h-11 bg-background"
+              className="h-11 bg-background border-muted-foreground/50"
               required
             />
           </div>
@@ -127,7 +127,7 @@ function Register() {
               onChange={(event) =>
                 setFormData({ ...formData, email: event.target.value })
               }
-              className="h-11 bg-background"
+              className="h-11 bg-background border-muted-foreground/50"
               required
             />
           </div>
@@ -145,7 +145,7 @@ function Register() {
                 onChange={(event) =>
                   setFormData({ ...formData, password: event.target.value })
                 }
-                className="h-11 bg-background pr-11"
+                className="h-11 bg-background pr-11 border-muted-foreground/50"
                 minLength={6}
                 required
               />
@@ -181,7 +181,7 @@ function Register() {
                     confirmPassword: event.target.value,
                   })
                 }
-                className="h-11 bg-background pr-11"
+                className="h-11 bg-background pr-11 border-muted-foreground/50"
                 minLength={8}
                 required
               />

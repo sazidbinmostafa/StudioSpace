@@ -11,15 +11,15 @@ export const metadata: Metadata = {
 
 async function getStudios(): Promise<Studio[]> {
   try {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/studios`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/studios`, {
       cache: "no-store",
     });
 
-    if (!response.ok) {
+    if (!res.ok) {
       throw new Error("Failed to fetch studios");
     }
 
-    return response.json();
+    return res.json();
   } catch (error) {
     console.error("Error fetching studios:", error);
     return [];

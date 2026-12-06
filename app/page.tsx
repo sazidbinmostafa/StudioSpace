@@ -1,6 +1,3 @@
-"use client";
-
-import React from "react";
 import {
   ArrowRight,
   BadgeCheck,
@@ -12,27 +9,13 @@ import {
   Search,
   ShieldCheck,
 } from "lucide-react";
-
-
+import HeroSlider from "@/components/home/HeroSlider";
+import FeaturedStudios from "@/components/home/FeaturedStudios";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/effect-fade";
-import dynamic from "next/dynamic";
-import FeaturedStudios from "@/components/home/FeaturedStudios";
 import Link from "next/link";
 import StudioCategories from "@/components/home/StudioCategories";
-
-
-const HeroSlider = dynamic(
-  () => import("@/components/home/HeroSlider"),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="h-162 animate-pulse bg-muted md:h-175" />
-    ),
-  }
-);
-
 
 const steps = [
   {

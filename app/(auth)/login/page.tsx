@@ -99,7 +99,7 @@ function Login() {
               onChange={(event) =>
                 setFormData({ ...formData, email: event.target.value })
               }
-              className="h-11 bg-background"
+              className="h-11 bg-background border-muted-foreground/50"
               required
             />
           </div>
@@ -117,7 +117,7 @@ function Login() {
                 onChange={(event) =>
                   setFormData({ ...formData, password: event.target.value })
                 }
-                className="h-11 bg-background pr-11"
+                className="h-11 bg-background pr-11 border-muted-foreground/50"
                 required
               />
 

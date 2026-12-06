@@ -8,9 +8,7 @@ export default async function StudiosSection({getStudios}: {getStudios: () => Pr
     <>
       {studios.length > 0 ? (
         <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {studios.map((studio) => (
-            <StudioCard key={studio._id} studio={studio} />
-          ))}
+          {studios.map((studio) => (<StudioCard key={studio._id} studio={studio} />))}
         </div>
       ) : (
         <div className="rounded-2xl border border-dashed border-border py-20 text-center">
