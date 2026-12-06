@@ -116,19 +116,19 @@ function Profile() {
     {
       title: "Add New Studio",
       description: "Share your creative space",
-      href: "/dashboard/add-studio",
+      href: "/add-studio",
       icon: PlusCircle,
     },
     {
       title: "My Studio Listings",
       description: "Manage your studio listings",
-      href: "/dashboard/my-listings",
+      href: "/my-listings",
       icon: Building2,
     },
     {
       title: "My Bookings",
       description: "Manage your studio bookings",
-      href: "/dashboard/my-bookings",
+      href: "/my-bookings",
       icon: CalendarDays,
     },
   ];
