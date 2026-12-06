@@ -82,12 +82,15 @@ function EditStudioForm() {
     // Fetch existing studio information
     useEffect(() => {
         if (isPending || !session?.user?.email || !id) return;
-
         const fetchStudio = async () => {
+            
+        const token = await getClientToken();
             try {
-                const response = await fetch(
-                    `${process.env.NEXT_PUBLIC_API_BASE_URL}/studios/${id}`
-                );
+                const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/studios/${id}`, {
+                    headers: {
+                        authorization: `Bearer ${token}`
+                    }
+                });
 
                 const data = await response.json();
 
@@ -243,7 +246,7 @@ function EditStudioForm() {
 
             toast.success("Studio updated successfully!");
 
-            router.push("/my-listings");
+            router.push(`/studios/${id}`);
             router.refresh();
 
         } catch (error) {

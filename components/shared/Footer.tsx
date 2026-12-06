@@ -86,7 +86,7 @@ function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/about-us" className="transition hover:text-purple-500">
+                <Link href="/about" className="transition hover:text-purple-500">
                   About Us
                 </Link>
               </li>
@@ -103,15 +103,15 @@ function Footer() {
             <h3 className="font-semibold text-foreground">Explore Categories</h3>
             <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
               {[
-                "Photography Studios",
-                "Film & Video Spaces",
-                "Podcast Studios",
-                "Music Recording",
-                "Art & Design Spaces",
+                "Photo Studio",
+                "Film Stage",
+                "Podcast Lounge",
+                "Music Suite",
+                "Workshop",
               ].map((category) => (
                 <li key={category}>
                   <Link
-                    href="/studios"
+                    href={`/studios/category/${encodeURIComponent(category)}`}
                     className="transition hover:text-purple-500"
                   >
                     {category}

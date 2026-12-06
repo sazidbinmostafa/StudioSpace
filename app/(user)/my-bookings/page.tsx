@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { authClient, useSession } from "@/lib/auth-client";
+import { useSession } from "@/lib/auth-client";
 import {
   CalendarDays,
   MapPin,
@@ -112,7 +112,7 @@ function MyBookingsPage() {
 
   const handleCancelBooking = async (bookingId: string) => {
     if (!session?.user?.email) return;
-
+    const token = await getClientToken();
     try {
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/bookings/${bookingId}/cancel`,
@@ -120,6 +120,7 @@ function MyBookingsPage() {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
           },
           body: JSON.stringify({
             email: session.user.email,
